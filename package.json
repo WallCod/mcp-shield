@@ -1,0 +1,25 @@
+{
+  "name": "mcp-shield",
+  "version": "1.0.0",
+  "description": "AI Agent & MCP Security Firewall — blocks prompt injection, SSRF, shell/path attacks, redacts leaked secrets, and enforces RBAC & Human-in-the-Loop approvals.",
+  "private": true,
+  "workspaces": [
+    "packages/shield",
+    "packages/dashboard"
+  ],
+  "scripts": {
+    "dev": "concurrently -n shield,ui -c emerald,cyan \"npm run dev -w packages/shield\" \"npm run dev -w packages/dashboard\"",
+    "dev:shield": "npm run dev -w packages/shield",
+    "dev:dashboard": "npm run dev -w packages/dashboard",
+    "build": "npm run build -w packages/shield && npm run build -w packages/dashboard",
+    "test": "npm run test -w packages/shield",
+    "typecheck": "npm run typecheck -w packages/shield && npm run typecheck -w packages/dashboard",
+    "start": "npm run start -w packages/shield"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
